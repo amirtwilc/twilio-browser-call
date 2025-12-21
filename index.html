@@ -1,14 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Twilio Browser Call</title>
-  </head>
-  <body>
-    <h2>Call My Twilio Number</h2>
-    <button id="call">Call</button>
-    <button id="hangup">Hang Up</button>
+<head>
+  <meta charset="UTF-8" />
+  <title>Twilio Browser Call</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
 
-    <script type="module" src="/main.js"></script>
-  </body>
+<body>
+  <div class="card">
+    <div class="logo">📞</div>
+    <h1>Twilio Browser Call</h1>
+    <p id="status">Idle</p>
+
+    <div class="timer" id="timer">00:00</div>
+
+    <div class="buttons">
+      <button id="call">Call</button>
+      <button id="hangup" disabled>Hang Up</button>
+    </div>
+
+    <footer>Powered by Twilio Voice SDK</footer>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
 </html>
