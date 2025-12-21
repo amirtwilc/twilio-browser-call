@@ -53,7 +53,7 @@ https://www.twilio.com/try-twilio
 
 ### Step 1: Clone project
 ```bash
-git clone <repository-url>
+git clone https://github.com/amirtwilc/twilio-browser-call.git
 cd twilio-browser-call
 ```
 
@@ -62,25 +62,29 @@ cd twilio-browser-call
 cp .env.example .env
 ```
 
-### Step 3: Buy a Twilio phone number with voice capability
+### Step 3: Set account sid
+Edit `TWILIO_ACCOUNT_SID` inside `.env` file with your Twilio account SID. \
+Can be found on the homepage of the current account 
+
+### Step 4: Buy a Twilio phone number with voice capability
 Twilio Console → Phone Numbers → Buy a number \
 Edit `TWILIO_PHONE_NUMBER` inside `.env` file, with the new number
 
-### Step 4: Create a TwiML App
+### Step 5: Create a TwiML App
 Twilio Console → Voice → TwiML Apps → Create new
 
 Fill in:
-- Friendly Name: Local Voice App
+- Friendly Name: My Voice App
 - Voice Request URL: (you will fill this after starting cloudflared)
 - HTTP Method: POST
 
 Edit `TWIML_APP_SID` inside `.env` file, with the new TwiML App SID (AP...)
 
-### Step 5: Create an API Key
+### Step 6: Create an API Key
 Twilio Console → Account → API Keys & Tokens
 Edit `TWILIO_API_KEY` and `TWILIO_API_SECRET` inside `.env`, with the corresponding key and secret
 
-### Step 6: Create and activate backend virtual environment
+### Step 7: Create and activate backend virtual environment
 ```bash
 python -m venv venv
 ```
@@ -93,30 +97,30 @@ macOS / Linux:
 source venv/bin/activate
 ```
 
-### Step 7: Install Python dependencies
+### Step 8: Install Python dependencies
 ```bash
 pip install flask flask-cors python-dotenv twilio
 ```
 
-### Step 8: Start Flask server
+### Step 9: Start Flask server
 ```bash
 python app.py
 ```
 Flask runs on: http://127.0.0.1:5000
 
-### Step 9: Expose Backend with cloudflared
+### Step 10: Expose Backend with cloudflared
 In a new Terminal:
 ```bash
 cloudflared tunnel --url http://localhost:5000
 ```
 You will get a public URL such as: https://example-name.trycloudflare.com
 
-### Step 10: Update TwiML App Voice URL
+### Step 11: Update TwiML App Voice URL
 Go back to Twilio Console → TwiML App \
 Set Voice Request URL to: https://example-name.trycloudflare.com/voice \
 Save.
 
-### Step 11: Frontend - install dependencies and run
+### Step 12: Frontend - install dependencies and run
 In a new Terminal, from twilio-browser-call directory:
 ```bash
 npm install
